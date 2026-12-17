@@ -5,7 +5,8 @@ module.exports = {
   async up(queryInterface, Sequelize) {
     queryInterface.createTable("trips", {
       id: {
-        type: Sequelize.INTEGER,
+        defaultValue: Sequelize.literal("gen_random_uuid()"),
+        type: Sequelize.UUID,
         primaryKey: true,
       },
       destination: {
