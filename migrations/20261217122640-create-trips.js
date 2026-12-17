@@ -45,7 +45,7 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    queryInterface.dropTable("Trips");
+    queryInterface.dropTable("trips");
     /**
      * Add reverting commands here.
      *
