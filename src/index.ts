@@ -10,6 +10,7 @@ app.use(
   cors({
     origin: "http://localhost:5173",
   }),
+  express.json(),
 );
 
 app.get("/health", (_req, res) => {
@@ -25,6 +26,46 @@ app.get("/trips", async (_req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Could not load trips" });
+  }
+});
+
+app.post("/trips", async (req, res) => {
+  try {
+    const trip = await Trip.create(req.body);
+    res.status(201).json(trip);
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ error: "Could not create trip" });
+  }
+});
+
+app.put("/trips/:id", async (req, res) => {
+  try {
+    const trip = await Trip.findByPk(req.params.id);
+    if (!trip) {
+      res.status(404).json({ error: "Trip not found" });
+      return;
+    }
+    await trip.update(req.body);
+    res.json(trip);
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ error: "Could not update trip" });
+  }
+});
+
+app.delete("/trips/:id", async (req, res) => {
+  try {
+    const trip = await Trip.findByPk(req.params.id);
+    if (!trip) {
+      res.status(404).json({ error: "Trip not found" });
+      return;
+    }
+    await trip.destroy();
+    res.sendStatus(204);
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ error: "Could not delete trip" });
   }
 });
 
