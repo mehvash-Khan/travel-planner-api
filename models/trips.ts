@@ -5,6 +5,7 @@ export const Trip = sequelize.define(
   "Trip",
   {
     id: {
+      defaultValue: DataTypes.UUIDV4,
       type: DataTypes.UUID,
       primaryKey: true,
     },
