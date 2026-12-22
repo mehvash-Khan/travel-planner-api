@@ -1,11 +1,12 @@
 import { Sequelize } from "sequelize";
+import "dotenv/config";
 
-export const sequelize = new Sequelize(
-  "travel_planner",
-  "postgres",
-  "postgres",
-  {
-    host: "127.0.0.1",
-    dialect: "postgres", // or 'mysql' | 'mariadb' | 'sqlite' | 'mssql'
-  },
-);
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL is not set. Add it to your .env file.");
+}
+
+export const sequelize = new Sequelize(databaseUrl, {
+  dialect: "postgres",
+  logging: false,
+});
